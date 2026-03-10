@@ -123,6 +123,30 @@ pub fn add_4_test() {
   |> should.equal(timestamp.from_unix_seconds_and_nanoseconds(0, -999_999_999))
 }
 
+pub fn substract_0_test() {
+  timestamp.from_unix_seconds(1)
+  |> timestamp.substract(duration.seconds(1))
+  |> should.equal(timestamp.from_unix_seconds(0))
+}
+
+pub fn substract_2_test() {
+  timestamp.from_unix_seconds(99)
+  |> timestamp.substract(duration.nanoseconds(100))
+  |> should.equal(timestamp.from_unix_seconds_and_nanoseconds(98, 999_999_900))
+}
+
+pub fn substract_3_test() {
+  timestamp.from_unix_seconds_and_nanoseconds(0, 1)
+  |> timestamp.substract(duration.nanoseconds(-1_000_000_000))
+  |> should.equal(timestamp.from_unix_seconds_and_nanoseconds(0, 1_000_000_001))
+}
+
+pub fn substract_4_test() {
+  timestamp.from_unix_seconds_and_nanoseconds(0, -1)
+  |> timestamp.substract(duration.nanoseconds(-1_000_000_000))
+  |> should.equal(timestamp.from_unix_seconds_and_nanoseconds(0, 999_999_999))
+}
+
 pub fn to_unix_seconds_0_test() {
   timestamp.from_unix_seconds_and_nanoseconds(1, 0)
   |> timestamp.to_unix_seconds

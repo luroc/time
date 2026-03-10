@@ -198,6 +198,20 @@ pub fn add(timestamp: Timestamp, duration: Duration) -> Timestamp {
   |> normalise
 }
 
+/// Substract a duration from a timestamp.
+///
+/// # Examples
+///
+/// ```gleam
+/// substract(from_unix_seconds(1000), duration.seconds(5))
+/// // -> from_unix_seconds(995)
+/// ```
+///
+pub fn substract(timestamp: Timestamp, duration: Duration) -> Timestamp {
+  let negated_duration = duration.difference(duration, duration.seconds(0))
+  add(timestamp, negated_duration)
+}
+
 /// Convert a timestamp to a RFC 3339 formatted time string, with an offset
 /// supplied as an additional argument.
 ///
